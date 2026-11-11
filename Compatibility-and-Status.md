@@ -1,0 +1,114 @@
+# Compatibility & Status
+
+OpenLua is **pre-1.0**: the API exists and is tested, but edge cases can still
+change. This page explains what “implemented” means and which parts have been
+verified on which target.
+
+## Verification levels
+
+| Level | What it means |
+|---|---|
+| **Host-tested** | Deterministic C and Lua tests run on a PC with `bash test/host/run.sh`. |
+| **PPSSPP-verified** | Exercised in the PPSSPP emulator with a captured result. |
+| **Hardware-reported** | Reported by a user on a physical PSP. Reported, not independently reproduced by the maintainer. |
+
+A release means the host suite and the PSP build passed. It does **not** mean
+the tester was run on real hardware.
+
+## PSP model support
+
+The engine targets every PSP model that can launch homebrew:
+
+| Model | Common name | Notes |
+|---|---|---|
+| PSP-1000 | Fat | 32 MB RAM, no `ef0:` |
+| PSP-2000 / PSP-3000 | Slim | 64 MB RAM, no `ef0:` |
+| PSP-E1000 | Street | no WLAN, no `ef0:` |
+| PSP-N1000 | Go | internal storage `ef0:`, M2 `ms0:` |
+
+`app0:` resolves to the EBOOT directory on both `ms0:` and `ef0:`, so the same
+layout works on a Memory Stick and on PSP Go internal storage.
+
+### Hardware actually tested
+
+| Date | Model | Firmware / CFW | Result |
+|---|---|---|---|
+| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | `v0.1.3` boots and runs. Some tester pages ignore Circle/back (known issue). |
+
+Other models are expected to work but have not been verified on physical
+hardware.
+
+## Module status
+
+| Area | State | Verified |
+|---|---|---|
+| Lua 5.1 host | Implemented | Host + PPSSPP |
+| `color`, `screen`, `draw` | Implemented | Host + PPSSPP |
+| Images, sprite frames, transforms | Implemented | Host + PPSSPP |
+| Fixed-cell PNG fonts, SFont, `screen.print` | Implemented | Host + PPSSPP |
+| PGF system fonts | Host and opt-in PSP builds | Host + PPSSPP (opt-in) |
+| 3D: `amg`, `cam3d`, `texture3d`, `model3d` | Implemented (subset) | Host + PPSSPP |
+| Splash, OSK, PBP metadata/artwork | Implemented | Host + PPSSPP |
+| Sound (WAV/VMA), timers, math | Implemented | Host + PPSSPP |
+| Storage, INI, JSON, savedata, tilemaps | Implemented | Host + PPSSPP |
+| Battery, power, OS, hardware info/audio | Implemented with fallbacks | Host + PPSSPP |
+| Camera, UMD, USB, serial/IR | Implemented; absent hardware is safe | Host + PPSSPP |
+| Networking (WLAN, TCP, HTTP, FTP, adhoc) | Documented subsets; no TLS | Host + PPSSPP |
+| Hardware test menu | Implemented | PPSSPP batch 225 checks, 0 fail |
+
+## Known limitations
+
+- **PGF is disabled in the standard PSP build.** `sceLibFont` is a per-game user
+  module on real firmware; a static import causes `8002013C`. Use a PNG or
+  SFont, or an opt-in build that ships `libfont.prx`.
+- **No TLS.** HTTP and FTP are plaintext. `https://` is rejected.
+- **FTP is anonymous and read-only**, with no authentication.
+- **`sio` and `ir` are stubs.** Raw UART/IR needs a kernel driver.
+- **`usb.umd`/`usb.flash*` are no-ops** in the standard build (`_usbdevice.prx`
+  is not imported).
+- **No VSH save dialog.** Saves are plain files under `PSP/SAVEDATA`.
+- **3D is a subset:** no lighting, animation, transparent face sorting or VRAM
+  placement.
+- **WLAN profiles and scanning** return empty tables; PSPSDK has no user-mode
+  enumeration API.
+- **Tester navigation bug:** some pages ignore Circle/O on real hardware. See
+  [Hardware Test Menu → Known issues](Hardware-Test-Menu#known-issues).
+
+## Needs real hardware
+
+These cannot be proven in PPSSPP:
+
+- `ef0:` internal storage and cross-volume copy/move on the PSP Go.
+- Real UMD discs (`gameid`, title, size).
+- Battery voltage/capacity and temperature.
+- The GO! CAM accessory and real camera frames.
+- WLAN profiles, access points, adhoc peers and a real connection.
+- Infrared and serial hardware.
+- PGF from the real `flash0:` font.
+- PMF playback and OSK cancel/confirm variants.
+- `power.lock`/`unlock` on firmware where PPSSPP lacks HLE.
+
+## OneLua compatibility
+
+OpenLua targets the OneLua API as a **clean-room** implementation: no OneLua
+source was used. The reference notes live in
+[`docs/onelua-reference`](https://github.com/epr-ds/openlua/tree/main/docs/onelua-reference).
+Where full parity would need kernel access or an unsafe operation, the call
+keeps its signature and returns a documented safe value instead of failing.
+
+Known deviations are listed in
+[`docs/API.md` → Known API deviations](https://github.com/epr-ds/openlua/blob/main/docs/API.md#known-api-deviations).
+
+## Roadmap in one line
+
+The remaining work is **S6: Testing + Polish** (boot/verification, renderer
+fixes, docs) plus hardware verification for `ef0:`, networking and peripherals.
+See the
+[project board](https://github.com/users/epr-ds/projects/4) and
+[`docs/ROADMAP.md`](https://github.com/epr-ds/openlua/blob/main/docs/ROADMAP.md).
+
+## Related
+
+- [Installation](Installation)
+- [Hardware Test Menu](Hardware-Test-Menu)
+- [Troubleshooting](Troubleshooting)
