@@ -61,6 +61,12 @@ The menu needs no bundled system font. It tries, in order:
 | SELECT | Cycle the declared model (saved to `tester.cfg`). |
 | START | Run all non-interactive checks and write `test_report.txt`. |
 
+The key that opens a page is consumed by the menu and does not act on the page
+in the same frame. On a live-demo page (GRAPHICS, FONTS, GAME, 3D, CAMERA),
+press **X** to start the demo, **O** to leave the demo and return to the page,
+then **O** again to return to the menu. On a result page, **O** returns to the
+menu directly. START and SELECT do not start a live demo.
+
 Every test call is wrapped in `pcall`, so a broken module shows `FAIL` instead
 of taking the menu down.
 
@@ -166,32 +172,40 @@ emulator**; it does **not** prove real-hardware behaviour.
 
 | Date | Model | Firmware / CFW | Result |
 |---|---|---|---|
-| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | OpenLua `v0.1.3` boots and runs. Some module pages ignore Circle/back (see below). Full batch report pending. |
+| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | `v0.1.3` boots and runs. Its live-demo pages trapped Circle/O; fixed in `v0.1.4` (PPSSPP-verified, hardware retest pending). Full batch report pending. |
 
 When reporting hardware results, include the model, firmware/CFW, whether
 `ms0:` or `ef0:` was used, and the full `test_report.txt`.
 
 ## Known issues
 
-### Circle/O does not return to the menu on some pages
+### Circle/O navigation on live-demo pages — fixed in v0.1.4
 
 **Reported on:** PSP-1001, 6.61 PRO-C (Infinity), OpenLua `v0.1.3`.
 
-**Symptom:** On some module test pages, pressing Circle/O to go back to the main
-menu does nothing; the page stays on screen.
+**Symptom:** On the live-demo pages (GRAPHICS, FONTS, GAME, 3D, CAMERA),
+pressing Circle/O to leave the demo appeared to do nothing, so the page never
+returned to the menu.
 
-**Status:** Under investigation. The menu code reads `buttons.read()` and
-handles O on each page, so the likely causes are a per-page loop that does not
-re-check the exit condition, a page that consumes input while drawing, or a
-mask/constant mismatch. Until a fix is released:
+**Cause:** The page handler called the demo action on every frame. The demo's
+own loop consumed the Circle press, returned, and was immediately restarted by
+the next frame's action call. The menu-open key could also be dispatched to the
+page in the same frame that opened it.
 
-- Use **START** to run the batch directly from the main menu (you do not need to
-  enter each page).
-- After a page that traps O, use the PSP **HOME** button to leave the app; the
-  test batch is unaffected.
-- If you can, note **which pages** trap O and send that list with your report.
+**Fix:** Actions now run only on a real key press, the opening key is not
+re-dispatched to the page, and live demos start only on X. The FONTS demo also
+loads its SFont once instead of every frame, so repeated visits no longer
+exhaust the font slots. See the `Unreleased` `CHANGELOG.md` entry.
 
-This page will be updated when the fix ships.
+**Verification:** A host navigation simulation covers all 17 pages opened with
+both X and O, including all five live demos. PPSSPP v1.20.4 was driven with raw
+button masks: each demo started, the first O returned to the page, and the
+second O returned to the menu. Real-hardware retest with `v0.1.4` is pending.
+
+If you are still on `v0.1.3`, use **START** from the main menu to run the batch
+without entering each page, and leave the app with the PSP **HOME** button if a
+page traps O. Please retest `v0.1.4` on the affected unit and send the full
+`test_report.txt` with the list of pages you tested.
 
 ## Things only a real PSP can verify
 

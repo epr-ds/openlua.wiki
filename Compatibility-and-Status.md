@@ -33,7 +33,7 @@ layout works on a Memory Stick and on PSP Go internal storage.
 
 | Date | Model | Firmware / CFW | Result |
 |---|---|---|---|
-| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | `v0.1.3` boots and runs. Some tester pages ignore Circle/back (known issue). |
+| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | `v0.1.3` boots and runs. Its live-demo pages trapped Circle/O; fixed in `v0.1.4` (PPSSPP-verified, hardware retest pending). |
 
 Other models are expected to work but have not been verified on physical
 hardware.
@@ -71,7 +71,9 @@ hardware.
   placement.
 - **WLAN profiles and scanning** return empty tables; PSPSDK has no user-mode
   enumeration API.
-- **Tester navigation bug:** some pages ignore Circle/O on real hardware. See
+- **Tester navigation:** `v0.1.3` re-ran page actions every frame, so Circle/O
+  appeared to do nothing on the live-demo pages. Fixed in `v0.1.4`; verified in
+  PPSSPP, real-hardware retest pending. See
   [Hardware Test Menu → Known issues](Hardware-Test-Menu#known-issues).
 
 ## Needs real hardware

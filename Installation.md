@@ -16,7 +16,7 @@ Tested boot configuration so far:
 
 | Model | Firmware | CFW | Result |
 |---|---|---|---|
-| PSP-1001 (Fat) | 6.61 | PRO-C (Infinity) | Boots and runs; some tester pages have a navigation bug |
+| PSP-1001 (Fat) | 6.61 | PRO-C (Infinity) | Boots and runs; `v0.1.4` fixes the `v0.1.3` test-menu navigation bug (hardware retest pending) |
 
 Other models and firmwares are expected to work but have not been verified on
 physical hardware. See [Compatibility & Status](Compatibility-and-Status).

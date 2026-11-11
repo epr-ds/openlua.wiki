@@ -112,9 +112,13 @@ image.load("assets/test_sheet.png")
 
 ## The tester ignores Circle/O on a page
 
-See [Hardware Test Menu → Known issues](Hardware-Test-Menu#known-issues). It is
-a known bug under investigation. As a workaround, use START from the main menu
-to run the batch, and leave the app with the PSP HOME button if a page traps O.
+This was a `v0.1.3` bug on the live-demo pages (GRAPHICS, FONTS, GAME, 3D,
+CAMERA): the demo was restarted every frame after O exited it. `v0.1.4` fixes
+it; upgrade and press O once to leave the demo, then O again to return to the
+menu. See [Hardware Test Menu → Known issues](Hardware-Test-Menu#known-issues).
+
+On `v0.1.3`, use START from the main menu to run the batch and leave the app
+with the PSP HOME button if a page traps O.
 
 ## A build fails
 

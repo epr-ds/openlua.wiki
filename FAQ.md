@@ -21,8 +21,9 @@ homebrew. See [Compatibility & Status](Compatibility-and-Status).
 ### Does it work on real hardware?
 
 Yes. OpenLua `v0.1.3` has been reported to boot and run on a **PSP-1001 (Fat)**
-with **6.61 PRO-C (Infinity)**. A navigation bug remains on some tester pages;
-see [Hardware Test Menu → Known issues](Hardware-Test-Menu#known-issues). Other
+with **6.61 PRO-C (Infinity)**. Its live-demo pages trapped Circle/O; that is
+fixed in `v0.1.4` and verified in PPSSPP, with a real-hardware retest pending.
+See [Hardware Test Menu → Known issues](Hardware-Test-Menu#known-issues). Other
 models are expected to work but are not yet verified on physical hardware.
 
 ### Why did my older build fail with 8002013C?

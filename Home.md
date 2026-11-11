@@ -68,9 +68,9 @@ Verification levels used in this wiki:
   independently reproduced by the maintainer.
 
 > **Real-hardware report (2026-11-10):** OpenLua `v0.1.3` boots on a
-> **PSP-1001 (Fat)** running **6.61 PRO-C (Infinity)**. Some test-menu pages
-> currently ignore Circle/back; this is a known issue under investigation.
-> The full batch report is still pending. See
+> **PSP-1001 (Fat)** running **6.61 PRO-C (Infinity)**. Its live-demo pages
+> trapped Circle/back; `v0.1.4` fixes that (PPSSPP-verified, hardware retest
+> pending). The full batch report is still pending. See
 > [Hardware Test Menu](Hardware-Test-Menu#known-issues).
 
 ## Important notes
