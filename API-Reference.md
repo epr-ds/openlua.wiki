@@ -185,6 +185,59 @@ OpenLua extends the standard `math` table.
 Bitwise operands must be integral in `[-2^31, 2^32-1]`; results are signed
 32-bit numbers.
 
+## ecs
+
+Built-in Entity Component System. `ecs.world()` (or `ecs.new()`) creates an
+independent world; entities are userdata handles and components are ordinary
+Lua values.
+
+```lua
+local w = ecs.world()
+local player = w:spawn()
+w:set(player, "position", { x = 0, y = 0 })
+w:set(player, "velocity", { x = 60, y = 0 })
+
+w:system("move", { "position", "velocity" }, function(e, dt)
+    local p, v = w:get(e, "position"), w:get(e, "velocity")
+    p.x = p.x + v.x * dt
+end)
+
+w:update(1 / 60)
+for e in w:query("position", "velocity") do
+    -- e is the canonical handle of a live entity
+end
+```
+
+| Method | Description |
+|---|---|
+| `w:spawn()` / `w:create()` | Create a live entity and return its handle. |
+| `w:destroy(e)` | Destroy `e`; `false` if already dead or foreign. |
+| `w:alive(e)` | `true` while the handle names a live entity. |
+| `w:count()` | Number of live entities. |
+| `w:set(e, name, value)` | Store a component; `nil` removes it, `false` is present. Returns `false` for stale/foreign handles. |
+| `w:get(e, name)` | Component value, or `nil` when absent or dead. |
+| `w:has(e, name)` | `true` when the component is present, including `false`. |
+| `w:remove(e, name)` | Remove a component; `true` only if it existed. |
+| `w:query(...)` | Iterator over live entities having every named component, in slot order. No names visits every live entity. |
+| `w:system([name], filter, fn)` | Register a system; returns `{ name, filter, enabled }`. The filter is copied. |
+| `w:remove_system(name)` | Remove a system by name. |
+| `w:update(dt, ...)` | Run enabled systems in order as `fn(entity, dt, ...)`; returns the callback count. |
+| `w:clear()` | Destroy every entity, keep systems, return the destroyed count. |
+
+**Stale handles.** Each slot carries a generation that is bumped by `destroy`
+and `clear`. A handle records the generation it was created with, so it stays
+dead after its slot is reused. Handles from another world are rejected, and a
+handle whose world was collected is safely dead instead of dangling.
+
+**Components.** Values keep table identity and are released with the entity.
+A reused slot never inherits components from the previous entity.
+
+**Queries and systems.** Query iterators keep their world alive, tolerate
+destroying the current entity, and do not revisit slots reused behind the
+cursor. Systems run in registration order and can destroy the entity they are
+visiting; later systems skip it. Set `system.enabled = false` to skip one.
+Callback errors propagate out of `w:update`, leaving the world usable.
+
 ## battery (`batt`)
 
 Read-only telemetry, safe every frame.

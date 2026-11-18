@@ -6,7 +6,8 @@
 
 It runs a single `script.lua` on the console and exposes game-oriented Lua
 modules on top of the PSP hardware: graphics, images, fonts, 3D, audio, input,
-storage, archives, savedata, networking, camera, UMD and system telemetry.
+ECS worlds, storage, archives, savedata, networking, camera, UMD and system
+telemetry.
 
 [![Build](https://github.com/epr-ds/openlua/actions/workflows/build.yml/badge.svg)](https://github.com/epr-ds/openlua/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/epr-ds/openlua/blob/main/LICENSE)
@@ -54,6 +55,7 @@ already contains a working `EBOOT.PBP`, `script.lua` and `assets/`.
 | 3D: `amg`, `cam3d`, `texture3d`, `model3d` | Implemented (static textured models) |
 | Splash, OSK, PBP metadata/artwork | Implemented |
 | Sound (WAV/VMA), timers, math helpers | Implemented |
+| ECS worlds (`ecs`) | Implemented; generational handles prevent stale entities |
 | Storage, archives (ZIP/TAR/GZIP/BZIP2), INI, JSON, savedata, tilemaps | Implemented |
 | Battery, power, OS, hardware info/audio | Implemented with documented fallbacks |
 | Camera, UMD, USB, serial/IR | Implemented; absent hardware is safe |

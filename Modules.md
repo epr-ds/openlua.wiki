@@ -26,6 +26,7 @@ using it.
 | `buttons` | Implemented | Controller mask and analog stick read. |
 | `timers` | Implemented | Millisecond stopwatch objects. |
 | `math` | Implemented | Standard Lua math plus `minmax`, `bitand`, `bitor`, `bitnot`. |
+| `ecs` | Implemented | Entity/component/system worlds with generational handles that prevent stale entities. |
 
 ## Rendering and media
 
@@ -112,6 +113,7 @@ need a separate safety review:
 | `engine/snd` | Audio decode and output. |
 | `engine/input` | Controller polling. |
 | `engine/util` | Timers and OneLua math helpers. |
+| `engine/ecs` | Entity/component/system worlds with generational slots. |
 | `engine/fs` | Files, INI, portable VFS. |
 | `engine/data` | JSON, PSMF header, PBP/SFO parsing. |
 | `engine/net` | Shared network-stack refcount and TCP/DNS helpers. |

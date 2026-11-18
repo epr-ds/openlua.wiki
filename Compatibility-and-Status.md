@@ -50,6 +50,7 @@ hardware.
 | 3D: `amg`, `cam3d`, `texture3d`, `model3d` | Implemented (subset) | Host + PPSSPP |
 | Splash, OSK, PBP metadata/artwork | Implemented | Host + PPSSPP |
 | Sound (WAV/VMA), timers, math | Implemented | Host + PPSSPP |
+| ECS worlds (`ecs`) | Implemented; generational handles | Host-tested |
 | Storage, INI, JSON, savedata, tilemaps | Implemented | Host + PPSSPP |
 | Archives (ZIP, TAR, GZIP, BZIP2) | Implemented; RAR/7z/xz detected but unsupported | Host-tested |
 | Battery, power, OS, hardware info/audio | Implemented with fallbacks | Host + PPSSPP |

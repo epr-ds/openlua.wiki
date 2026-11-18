@@ -143,6 +143,7 @@ across `ms0:` and `ef0:` for saves.
 | `engine/snd` | Audio decode and output | `sound.*` |
 | `engine/input` | Controller polling | `buttons.*` |
 | `engine/util` | Timers, math helpers | `timers.*`, `math.*` |
+| `engine/ecs` | Entity/component/system worlds with generational slots | `ecs.*` |
 | `engine/fs` | Files, INI, portable VFS, archive reader | `files.*`, `ini.*` |
 | `engine/data` | JSON, PSMF header, PBP/SFO | `json.*`, PBP metadata |
 | `engine/net` | Shared network-stack refcount | used by networking modules |
@@ -152,6 +153,21 @@ across `ms0:` and `ef0:` for saves.
 | `engine/gfx/gfx3d.c` | GE 3D state and triangle submission | shared by 3D modules |
 | `engine/video` | PMF playback | `pmf.*` |
 | `third_party` | Lua 5.1.5, stb headers, miniz, libbzip2 | — |
+
+### ECS handle safety
+
+`engine/ecs/ecs.c` keeps a per-world slot array with a generation counter, an
+`alive` flag and a free list. An entity handle stores `(world id, slot,
+generation)` and never holds a C pointer to the world. `destroy` bumps the
+generation before the slot can be reused, so stale and foreign handles resolve
+to their documented dead values; a handle whose world was collected has nothing
+to dereference.
+
+Component and system tables live in the world userdata's Lua environment,
+keyed by the canonical handle for each live slot. Lua therefore reclaims values
+when an entity dies or the world is cleared, and the world's `__gc` only frees
+the C arrays. Queries and systems walk slots in order, keeping entity ordering
+stable across growth and reuse.
 
 ## Host testing
 
