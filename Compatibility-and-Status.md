@@ -51,6 +51,7 @@ hardware.
 | Splash, OSK, PBP metadata/artwork | Implemented | Host + PPSSPP |
 | Sound (WAV/VMA), timers, math | Implemented | Host + PPSSPP |
 | Storage, INI, JSON, savedata, tilemaps | Implemented | Host + PPSSPP |
+| Archives (ZIP, TAR, GZIP, BZIP2) | Implemented; RAR/7z/xz detected but unsupported | Host-tested |
 | Battery, power, OS, hardware info/audio | Implemented with fallbacks | Host + PPSSPP |
 | Camera, UMD, USB, serial/IR | Implemented; absent hardware is safe | Host + PPSSPP |
 | Networking (WLAN, TCP, HTTP, FTP, adhoc) | Documented subsets; no TLS | Host + PPSSPP |

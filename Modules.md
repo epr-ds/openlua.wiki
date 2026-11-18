@@ -47,7 +47,7 @@ placement. See [API Reference → 3D](API-Reference#3d-modules).
 
 | Module | Status | Purpose |
 |---|---|---|
-| `files` | Implemented | Portable file/directory operations, listing, copy, move, delete. |
+| `files` | Implemented | Portable file/directory operations, listing, copy, move, delete, and archive scan/extract (ZIP, TAR, GZIP, BZIP2). |
 | `ini` | Implemented | Sectioned INI read/write with atomic updates. |
 | `json` | Implemented | JSON encode/decode and file load/save. |
 | `data` / `savedata` | Implemented | 256-byte save slots under `PSP/SAVEDATA`. No VSH dialog. |
@@ -99,7 +99,7 @@ need a separate safety review:
 - `game.pack`, `game.add`, `game.remove`, `game.unpack`, `game.launch`
 - `umd.dumpiso`, `umd.launch`
 - WLAN profile add/copy/delete/backup/restore and Sony's profile dialog
-- archive extraction, VSH save dialog, IRC client, MP4 containers
+- VSH save dialog, IRC client, MP4 containers
 
 ## Module map in the source
 

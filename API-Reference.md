@@ -275,8 +275,17 @@ Audio is pumped by `screen.flip()`.
 | `files.mkdir(path)` | Create directory and parents (best effort). |
 | `files.size`, `files.ext` | Bytes / extension. |
 | `files.list`, `files.listfiles`, `files.listdirs` | Entry tables with `name`, `path`, `size`, `ext`, `directory`, `mode`. |
+| `files.scan(src)` | Archive members as `{name, size, directory}`; `nil` plus a reason on failure. |
+| `files.extract(src, dst)` | Extract every archive member below `dst`. |
+| `files.extractfile(src, name, dst)` | Extract one archive member. |
 
-`files.scan`, `files.extract` and archive/thread variants are not implemented.
+Supported containers: ZIP (stored/deflate, ZIP64), TAR (ustar, GNU long names
+and pax headers), TAR.GZ/TGZ, TAR.BZ2/TBZ2/TBZ, single-file GZIP and
+single-file BZIP2. RAR, 7z and xz are detected but return `unsupported archive
+format`; encrypted and non-store/deflate ZIP entries are refused. Member names
+containing `..`, absolute paths or device prefixes are rejected before anything
+is written, and extraction writes `<dst>.part` then renames on success.
+`threadextract`/`threadextractfile` are registered as synchronous aliases.
 
 ## ini
 
@@ -558,11 +567,9 @@ not implemented.
 
 | Area | Status |
 |---|---|
-| Archive extraction (zip/rar) | Not implemented |
 | VSH save dialog | Not implemented |
 | IRC client | Not implemented |
 | MP4 container | Not implemented (PMF/PSMF works) |
-| `draw.gradrect`, `buttons.waitforkey` | Not implemented |
 | 3D lighting, raytracing, collision, animation | Not registered / ignored |
 
 See [`docs/API.md`](https://github.com/epr-ds/openlua/blob/main/docs/API.md)

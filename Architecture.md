@@ -143,7 +143,7 @@ across `ms0:` and `ef0:` for saves.
 | `engine/snd` | Audio decode and output | `sound.*` |
 | `engine/input` | Controller polling | `buttons.*` |
 | `engine/util` | Timers, math helpers | `timers.*`, `math.*` |
-| `engine/fs` | Files, INI, portable VFS | `files.*`, `ini.*` |
+| `engine/fs` | Files, INI, portable VFS, archive reader | `files.*`, `ini.*` |
 | `engine/data` | JSON, PSMF header, PBP/SFO | `json.*`, PBP metadata |
 | `engine/net` | Shared network-stack refcount | used by networking modules |
 | `engine/sys` | Saves, battery, power, OS, hardware, OSK, PBP, networking | `data.*`, `batt.*`, `power.*`, `os.*`, `hw.*`, `osk.*`, `game.*`, `wlan.*`, `socket.*`, `http.*`, `ftp.*`, `adhoc.*`, `bluetooth.*` |
@@ -151,7 +151,7 @@ across `ms0:` and `ef0:` for saves.
 | `engine/3d` | OBJ/MTL, camera/model/texture state | `amg.*`, `cam3d.*`, `texture3d.*`, `model3d.*` |
 | `engine/gfx/gfx3d.c` | GE 3D state and triangle submission | shared by 3D modules |
 | `engine/video` | PMF playback | `pmf.*` |
-| `third_party` | Lua 5.1.5, stb headers | — |
+| `third_party` | Lua 5.1.5, stb headers, miniz, libbzip2 | — |
 
 ## Host testing
 
