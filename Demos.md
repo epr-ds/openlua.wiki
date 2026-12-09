@@ -27,7 +27,7 @@ All paths in the demos are relative to the working directory, not the demo file.
 |---|---|---|
 | `smoke.lua` | Minimal boot check: clear, fill, outline, line | none |
 | `flip.lua` | `image.fliph` / `image.flipv`, sprite frames, source rects | `assets/test_sheet.png` |
-| `pgf.lua` | PGF font through `font.load`/`font.setdefault` (opt-in builds) | `flash0:/font/ltn0.pgf` |
+| `pgf.lua` | PGF font through `font.load`/`font.setdefault` (software decoder) | `flash0:/font/ltn0.pgf` or any revision-2 PGF |
 | `font.lua` | Fixed-cell font loading, `screen.print`, tint, text width | `assets/font.png` |
 | `sfont.lua` | Classic variable-width SFont and fixed-font header | `assets/sfont.png`, `assets/font.png` |
 | `math.lua` | `math.minmax` clamping and bitwise helpers | none |
@@ -81,7 +81,9 @@ Then copy the generated `PSP/` tree to `ms0:` or `ef0:`.
 
 - Image functions accept both module-call and method forms.
 - Transforms are per-surface state; reset flips/angle/scale/tint between draws.
-- `screen.print` requires a font; load a PNG/SFont in the standard PSP build.
+- `screen.print` needs a default or explicit font. The engine loads
+  `oneFont.pgf`/`oneFont.png` beside the EBOOT when present; otherwise load a
+  PGF, PNG or SFont in the script.
 - 3D demos must use `amg.begin()`, return with `amg.mode2d(1)` before 2D calls,
   and present with `amg.update()` instead of `screen.flip()`.
 - `splash.*` and `osk.init` are blocking; use them before the main loop.
@@ -91,5 +93,6 @@ Then copy the generated `PSP/` tree to `ms0:` or `ef0:`.
 ## Related
 
 - [Quick Start](Quick-Start)
+- [Modules](Modules) — per-module reference pages.
 - [API Reference](API-Reference)
-- [Modules](Modules)
+- [Hardware Test Menu](Hardware-Test-Menu)

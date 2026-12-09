@@ -45,10 +45,9 @@ launch **OpenLua**. You can also copy the three items by hand.
 
 The menu needs no bundled system font. It tries, in order:
 
-1. `flash0:/font/ltn0.pgf` through the PGF loader (opt-in builds only; the
-   standard EBOOT returns `nil` here),
+1. `flash0:/font/ltn0.pgf` through the built-in PGF decoder,
 2. `assets/font.png` as a fixed-cell font,
-3. a built-in 5x7 bitmap font.
+3. its own built-in 5x7 bitmap fallback.
 
 ## Controls
 
@@ -153,8 +152,8 @@ app exits.
 
 ## Current PPSSPP result
 
-Full START batch on PPSSPP v1.20.4 (SDL offscreen + Mesa llvmpipe OpenGL), with
-the standard PGF-disabled PSP build:
+Full START batch on PPSSPP v1.20.4 (SDL offscreen + Mesa llvmpipe OpenGL) with
+the current build:
 
 ```text
 TOTAL 225 checks: 185 pass, 0 fail, 21 info, 19 skip
@@ -163,7 +162,7 @@ TOTAL 225 checks: 185 pass, 0 fail, 21 info, 19 skip
 `INFO` items are values PPSSPP cannot emulate (for example `ef0:` absent, UMD
 metadata, kernel-only hardware IDs, battery capacity/voltage). `SKIP` items are
 interactive-only tests, the deliberately unrun destructive calls, and
-`FONT.LOAD PGF` (the standard build does not link `sceLibFont`).
+`FONT.LOAD PGF` when the build cannot reach a PGF fixture.
 
 Zero `FAIL` confirms that every module's non-interactive surface works **in the
 emulator**; it does **not** prove real-hardware behaviour.
@@ -216,7 +215,8 @@ page traps O. Please retest `v0.1.4` on the affected unit and send the full
 - The GO! CAM accessory and real camera frames.
 - WLAN profiles, access points, adhoc peers and a real connection.
 - Infrared and serial hardware (the user-mode build is a stub).
-- PGF rendering from the real `flash0:` font (opt-in build only).
+- PGF decoding from the real `flash0:` font sample (the software decoder is
+  exercised in host tests and PPSSPP, but real-font fidelity needs a unit).
 - PMF playback and the OSK cancel/confirm variants.
 - `power.lock`/`unlock` on firmware where PPSSPP lacks HLE.
 

@@ -1,6 +1,6 @@
 # OpenLua Wiki
 
-**OpenLua** is a clean-room, [OneLua](https://github.com/epr-ds/openlua)-API-compatible
+**OpenLua** is a clean-room, [OneLua](http://onelua.x10.mx/psp/)-API-compatible
 **Lua 5.1** engine for the Sony PlayStation Portable (PSP), built with
 [PSPSDK](https://github.com/pspdev/pspsdk).
 
@@ -19,8 +19,8 @@ telemetry.
 |---|---|
 | Install a prebuilt release on my PSP | **[Installation](Installation)** |
 | Write and run my first script | **[Quick Start](Quick-Start)** |
-| Look up a Lua function | **[API Reference](API-Reference)** |
-| See which modules exist and their status | **[Modules](Modules)** |
+| Look up a Lua function | **[API Reference](API-Reference)** or **[Modules](Modules)** |
+| Browse detailed docs for one module | **[Module directory](Modules#core-graphics)** |
 | Test every module on real hardware | **[Hardware Test Menu](Hardware-Test-Menu)** |
 | Build OpenLua from source | **[Building](Building)** |
 | Fix a boot or runtime problem | **[Troubleshooting](Troubleshooting)** |
@@ -50,15 +50,14 @@ already contains a working `EBOOT.PBP`, `script.lua` and `assets/`.
 |---|---|
 | Lua 5.1 host, `color`, `screen`, `draw` | Implemented |
 | Images, sprite frames, transforms | Implemented |
-| Fonts: fixed-cell PNG, SFont, `screen.print` | Implemented |
-| PGF system fonts | Host and opt-in PSP builds only (see note below) |
+| Fonts: PGF decoder, fixed-cell PNG, SFont, `screen.print` | Implemented |
 | 3D: `amg`, `cam3d`, `texture3d`, `model3d` | Implemented (static textured models) |
 | Splash, OSK, PBP metadata/artwork | Implemented |
-| Sound (WAV/VMA), timers, math helpers | Implemented |
+| Sound (WAV/VMA/MP3), timers, math helpers | Implemented |
 | ECS worlds (`ecs`) | Implemented; generational handles prevent stale entities |
 | Storage, archives (ZIP/TAR/GZIP/BZIP2), INI, JSON, savedata, tilemaps | Implemented |
 | Battery, power, OS, hardware info/audio | Implemented with documented fallbacks |
-| Camera, UMD, USB, serial/IR | Implemented; absent hardware is safe |
+| Camera, UMD, USB, serial/IR | Camera and UMD implemented; USB restricted; serial/IR are stubs |
 | Networking: WLAN, TCP, HTTP, FTP, adhoc | Documented subsets; no TLS |
 | Hardware test menu (`demos/tester.lua`) | Implemented; PPSSPP batch 225 checks, 0 fail |
 
@@ -77,10 +76,11 @@ Verification levels used in this wiki:
 
 ## Important notes
 
-- **PGF fonts are disabled in the standard PSP build.** On real firmware
-  `sceLibFont` is provided by each game's `libfont.prx` user module, not by a
-  flash0 kernel module. A static import made the EBOOT fail with `8002013C`.
-  The standard build uses `assets/font.png` or the built-in 5x7 font instead.
+- **PGF fonts decode in-process.** `font.load` uses OpenLua's own software
+  decoder and needs no Sony `sceLibFont` or `libfont.prx`. At startup the
+  engine looks for `oneFont.pgf` beside the EBOOT and falls back to a
+  same-stem `oneFont.png`. If neither exists, set a font explicitly before
+  calling `screen.print`.
 - **No TLS.** HTTP and FTP are plaintext, synchronous subsets.
 - **No destructive defaults.** `os.exit`, `os.restart`,
   `power.suspend/off/lock`, flash writes and the FTP server only run on an

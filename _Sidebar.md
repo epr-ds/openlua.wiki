@@ -8,7 +8,7 @@
 
 **Reference**
 - [API Reference](API-Reference)
-- [Modules](Modules)
+- [Module directory](Modules)
 - [Demos](Demos)
 
 **Hardware**

@@ -30,21 +30,30 @@ models are expected to work but are not yet verified on physical hardware.
 
 Earlier builds statically imported `sceLibFont`, which is a per-game user
 module on real firmware, not a flash0 kernel module. `v0.1.3` removed that
-import. See
+import, and PGF fonts now use OpenLua's built-in software decoder. See
 [Troubleshooting → 8002013C](Troubleshooting#8002013c-library-not-found).
 
 ### Why does `font.load("flash0:/font/ltn0.pgf")` return nil?
 
-The standard PSP build defines `OPENLUA_NO_PGF` to avoid the `8002013C` boot
-failure. Use `font.new("assets/font.png", 8, 16)` or `sfont.load(...)`, or build
-an opt-in PGF build that ships `libfont.prx`. See
-[Troubleshooting → PGF](Troubleshooting#pgf-fonts-return-nil).
+OpenLua's PGF decoder supports revision-2 containers; revision-3, truncated
+files and files without a usable character map return `nil`. When the `.pgf`
+cannot be decoded, `font.load` looks for a same-stem `.png` atlas beside it.
+Use `font.new("assets/font.png", 8, 16)` or `sfont.load(...)` for a portable
+font, or bundle a supported PGF. See
+[Troubleshooting → PGF](Troubleshooting#pgf-font-will-not-load).
 
 ### Which font should I use?
 
-For portable scripts, a bundled fixed-cell PNG (`font.new`) or a classic SFont
-(`sfont.load`). If no font is set, the engine uses a built-in 5x7 bitmap font.
-The tester falls back to `assets/font.png` and then the built-in font.
+Any of the three works:
+
+- `font.load(path)` for a revision-2 PGF (decoded in-process), or a
+  same-stem `.png` atlas fallback;
+- `font.new(path, cellW, cellH)` for a fixed-cell PNG;
+- `sfont.load(path)` for a classic variable-width sheet.
+
+At startup OpenLua also loads `oneFont.pgf` (or `oneFont.png`) beside the
+EBOOT as the default. If neither exists and no font is set, `screen.print`
+raises until you call `font.setdefault`/`screen.font`.
 
 ### Do I need a special Lua version?
 

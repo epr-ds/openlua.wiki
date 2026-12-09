@@ -1,8 +1,10 @@
 # Architecture
 
-OpenLua is a single-threaded Lua 5.1 host for the PSP. It embeds the vendored
-Lua runtime, registers engine modules as global Lua tables, and runs one
-`script.lua` to completion.
+OpenLua is a Lua 5.1 host for the PSP with a single Lua thread. It embeds the
+vendored Lua runtime, registers engine modules as global Lua tables, and runs
+one `script.lua` to completion. Native PSP threads exist only for audio output,
+the optional FTP server and the exit-callback watcher; Lua itself runs on one
+thread.
 
 The authoritative version is
 [`docs/ARCHITECTURE.md`](https://github.com/epr-ds/openlua/blob/main/docs/ARCHITECTURE.md).
@@ -17,9 +19,9 @@ engine/core/main.c ── register_api() ─────────────
     │                                                              │
     ├── gfx/     GE pipeline, surfaces, primitives  (screen, draw,   │
     │            splash)                                             │
-    ├── img/     PNG/JPEG/BMP decode via stb_image   (image)        │
+    ├── img/     PNG/JPEG/BMP/GIF decode (stb_image) (image)        │
     ├── font/    PGF + SFont atlas renderer          (font, sfont)  │
-    ├── snd/     WAV/VMA decode + PSP audio          (sound)        │
+    ├── snd/     WAV/VMA/MP3 audio + PSP output      (sound)        │
     ├── input/   sceCtrl polling                     (buttons)      │
     ├── util/    timers + OneLua math helpers         (timers, math) │
     ├── fs/      portable VFS, files, ini            (files, ini)   │
@@ -70,8 +72,9 @@ void module_api_register(lua_State *L)
 
 `engine/core/olreg.c` is a small helper that pushes each C function and sets it
 as a field. Handles are 1-based integers into fixed-size global arrays
-(`FONT_MAX`, `SND_MAX`, `MAP_MAX`). Userdata is used only for `image` and
-`timers`, mainly to attach `__gc`.
+(`FONT_MAX`, `MAP_MAX`, `TEXTURE3D_MAX`, `CAM3D_MAX`, `MODEL3D_MAX`) or into a
+sound table that grows on demand. Userdata is used for `image`, `timers`, `ecs`
+worlds/entities and `socket` handles, mainly to attach metamethods and `__gc`.
 
 ## Rendering pipeline
 
@@ -91,30 +94,35 @@ as a field. Handles are 1-based integers into fixed-size global arrays
   uploads the surface and draws a textured `GU_TRIANGLE_FAN` with nearest
   sampling. Scale, rotation, flips, pivot and tint all apply to that quad.
 - `draw.c` submits primitives with `GU_DIRECT` and flat shading.
-- `screen.flip()` calls `sound_pump()` and then `gfx_flip_scene()`.
+- `screen.flip()` calls `sound_pump()` and then `gfx_flip_scene()`. On PSP,
+  `sound_pump` returns immediately because each sound feeds itself from its
+  output thread; on host builds it advances the software mixer.
 
 ### Fonts
 
 `engine/font/font.c` keeps up to eight font handles and dispatches three
 loaders:
 
-- `font.load(path)` opens a PGF through `sceLibFont` (`pgf.c`) in host and
-  opt-in PSP builds. The standard PSP build defines `OPENLUA_NO_PGF` because
-  `sceLibFont` comes from a per-game user module, and a static import makes the
-  firmware reject the EBOOT with `8002013C`.
+- `font.load(path)` decodes a revision-2 PGF with the in-process software
+  decoder (`pgf.c`, `pgf_decode.c`, `pgf_height.c`, `pgf_draw.c`). No Sony
+  `sceLibFont` or `libfont.prx` is linked. If decoding fails, a same-stem PNG
+  atlas is accepted instead.
 - `font.new(path, cellW, cellH)` loads a fixed-cell PNG grid.
 - `sfont.load` accepts a classic SFont strip with magenta top-row separators
   and variable advances, or a fixed 95-cell sheet.
 
-All three share the same handle table, print/textwidth path and `gfx_blit`
-renderer. PNG and SFont sheets are repacked into an atlas no wider than 512 px
-(the GE texture limit) on first draw.
+All three share the same handle table, print/textwidth path and atlas
+renderer. PGF glyphs use the batched text renderer; PNG/SFont glyphs use
+`gfx_blit`. Atlas width is capped at 512 px, the GE texture limit.
 
 ## Audio pipeline
 
-`sound` decodes WAV (PCM16) or VMA/VOX, reserves one of eight channels and is
-pumped by `screen.flip()`. `pmf` uses `sceMpeg` for PSMF video and
-`sceAudioOutputBlocking` for ATRAC3+ audio.
+`sound` decodes WAV (PCM16), VMA/VOX or streams MP3, reserves one of eight
+hardware channels and resamples everything to 44100 Hz. On PSP each playing
+sound has a small output thread using `sceAudioOutputBlocking`, so
+`screen.flip()` is the frame clock but not the audio clock. Host builds keep
+the `sound_pump` path so tests can exercise the mixer without threads. `pmf`
+uses `sceMpeg` for PSMF video and `sceAudioOutputBlocking` for ATRAC3+ audio.
 
 ## Storage
 
@@ -127,7 +135,8 @@ across `ms0:` and `ef0:` for saves.
 - `PSP_HEAP_SIZE_KB(20000)` — roughly 20 MB.
 - Images capped at 1024x1024, padded to power-of-two dimensions.
 - Fonts: 8 slots, cells up to 256x256; atlases no wider than 512 px.
-- Sounds: 8 slots, 8 MB source file cap.
+- Sounds: 8 playback channels; the resident-sound table grows on demand. WAV
+  and VMA are fully decoded with an 8 MB per-file cap; MP3 is streamed.
 - Maps: 8 slots; tileset anchored via the Lua registry until `map.free`.
 - INI: 512-byte parse lines, 256 KB file cap.
 - JSON: 256 KB load cap; HTTP body 16 MB, headers 16 KB.
@@ -139,7 +148,7 @@ across `ms0:` and `ef0:` for saves.
 | `engine/core` | Boot, Lua registration | `color`, `screen.clear/flip` |
 | `engine/gfx` | Surfaces, GE, primitives, splash | `draw.*`, `splash.*` |
 | `engine/img` | Image decode, blits, transforms | `image.*` |
-| `engine/font` | PGF (host/opt-in), PNG/SFont, atlas | `font.*`, `sfont.*`, `screen.print` |
+| `engine/font` | Software PGF decoder, PNG/SFont loaders, atlas | `font.*`, `sfont.*`, `screen.print` |
 | `engine/snd` | Audio decode and output | `sound.*` |
 | `engine/input` | Controller polling | `buttons.*` |
 | `engine/util` | Timers, math helpers | `timers.*`, `math.*` |

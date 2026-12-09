@@ -18,11 +18,11 @@ OpenLua runs exactly one script: `script.lua` in the app directory. A minimal
 frame loop looks like this:
 
 ```lua
-local bg   = color.new(16, 24, 48)
-local red  = color.new(255, 0, 0)
-local font = font.new("assets/font.png", 8, 16)
+local bg  = color.new(16, 24, 48)
+local red = color.new(255, 0, 0)
+local f   = font.new("assets/font.png", 8, 16)
 
-screen.font(font)
+screen.font(f)
 
 while true do
     screen.clear(bg)
@@ -34,11 +34,12 @@ end
 
 Important points:
 
-- `screen.flip()` presents the frame **and** pumps audio and timing. A loop
-  without it will not display anything properly.
+- `screen.flip()` presents the frame. In a 2D loop, always include it. On the
+  PSP, audio runs on its own thread; host builds pump the software mixer here.
 - `color.new(r, g, b)` builds a color value.
-- `font.new(path, cellW, cellH)` loads a fixed-cell PNG sheet. If you omit a
-  font, the engine uses its built-in 5x7 font.
+- `font.new(path, cellW, cellH)` loads a fixed-cell PNG sheet. You can also use
+  `font.load("oneFont.pgf")`, `sfont.load(...)`, or rely on `oneFont.pgf`
+  beside the EBOOT at startup.
 - Paths are relative to the app directory, not to the script file.
 
 ## 3. Add assets
@@ -55,17 +56,30 @@ uses `assets/font.png`.
 ## 5. Read input
 
 ```lua
-local pad = buttons.read()
+buttons.read()                 -- update the global buttons table once a frame
 
-if pad & buttons.CROSS then
-    -- X is held
+if buttons.cross then          -- pressed this frame
+    -- X was just pressed
 end
-if pad & buttons.CIRCLE then
+if buttons.held.circle then    -- held down
     -- O is held
+end
+if buttons.released.start then -- released this frame
+    -- START was just released
 end
 ```
 
-See [API Reference → buttons](API-Reference#buttons) for the full mask list.
+`buttons.read()` also returns the raw mask and analog values if you prefer the
+old form:
+
+```lua
+local mask, lx, ly = buttons.read()
+if mask & __CROSS ~= 0 then
+    -- X is held
+end
+```
+
+See [`buttons`](Module-buttons) for the full field and constant list.
 
 ## 6. Use images
 
@@ -83,17 +97,21 @@ Image functions work both as module calls (`image.getw(img)`) and as methods
 
 ## Fonts on a real PSP
 
-- `font.new(path, cellW, cellH)` + PNG sheet: **works everywhere**.
-- `sfont.load(path)`: **works everywhere**.
-- `font.load("flash0:/font/ltn0.pgf")`: **returns `nil` in the standard PSP
-  build**. PGF support is present in host and opt-in builds only, because
-  `sceLibFont` is a per-game user module on real firmware. See
-  [Troubleshooting → PGF](Troubleshooting#pgf-fonts-return-nil).
+All three loaders work on hardware:
 
-For new projects, bundle a PNG font or use the built-in font.
+- `font.load(path)` — revision-2 PGF decoded in-process, with a same-stem
+  `.png` fallback. No `sceLibFont`/`libfont.prx` needed.
+- `font.new(path, cellW, cellH)` — fixed-cell PNG sheet.
+- `sfont.load(path)` — classic variable-width SFont.
+
+At startup the engine looks for `oneFont.pgf` (then `oneFont.png`) beside the
+EBOOT and makes it the default for `screen.print`. If neither file exists, call
+`font.setdefault`/`screen.font` before printing. See [`font`](Module-font) and
+[`sfont`](Module-sfont).
 
 ## Next steps
 
-- [API Reference](API-Reference) — every module and function.
+- [Modules](Modules) — every module with its own reference page.
+- [API Reference](API-Reference) — conventions and the module directory.
 - [Demos](Demos) — runnable examples for each subsystem.
 - [Hardware Test Menu](Hardware-Test-Menu) — validate the engine on a console.

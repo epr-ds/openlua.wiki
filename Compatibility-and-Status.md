@@ -40,29 +40,32 @@ hardware.
 
 ## Module status
 
+Per-module pages live under [Modules](Modules); this table summarises the
+verification level by area.
+
 | Area | State | Verified |
 |---|---|---|
 | Lua 5.1 host | Implemented | Host + PPSSPP |
 | `color`, `screen`, `draw` | Implemented | Host + PPSSPP |
 | Images, sprite frames, transforms | Implemented | Host + PPSSPP |
 | Fixed-cell PNG fonts, SFont, `screen.print` | Implemented | Host + PPSSPP |
-| PGF system fonts | Host and opt-in PSP builds | Host + PPSSPP (opt-in) |
+| PGF fonts (built-in software decoder) | Implemented | Host + PPSSPP |
 | 3D: `amg`, `cam3d`, `texture3d`, `model3d` | Implemented (subset) | Host + PPSSPP |
 | Splash, OSK, PBP metadata/artwork | Implemented | Host + PPSSPP |
-| Sound (WAV/VMA), timers, math | Implemented | Host + PPSSPP |
+| Sound (WAV/VMA/MP3), timers, math | Implemented | Host + PPSSPP |
 | ECS worlds (`ecs`) | Implemented; generational handles | Host-tested |
 | Storage, INI, JSON, savedata, tilemaps | Implemented | Host + PPSSPP |
 | Archives (ZIP, TAR, GZIP, BZIP2) | Implemented; RAR/7z/xz detected but unsupported | Host-tested |
 | Battery, power, OS, hardware info/audio | Implemented with fallbacks | Host + PPSSPP |
-| Camera, UMD, USB, serial/IR | Implemented; absent hardware is safe | Host + PPSSPP |
+| Camera, UMD, USB, serial/IR | Camera/UMD implemented; USB restricted; serial/IR stubs | Host + PPSSPP |
 | Networking (WLAN, TCP, HTTP, FTP, adhoc) | Documented subsets; no TLS | Host + PPSSPP |
 | Hardware test menu | Implemented | PPSSPP batch 225 checks, 0 fail |
 
 ## Known limitations
 
-- **PGF is disabled in the standard PSP build.** `sceLibFont` is a per-game user
-  module on real firmware; a static import causes `8002013C`. Use a PNG or
-  SFont, or an opt-in build that ships `libfont.prx`.
+- **PGF decoding is a software subset.** OpenLua decodes revision-2 PGF
+  containers in-process, with a same-stem `.png` atlas fallback; revision-3 or
+  truncated files return `nil`. No Sony `sceLibFont` or `libfont.prx` is used.
 - **No TLS.** HTTP and FTP are plaintext. `https://` is rejected.
 - **FTP is anonymous and read-only**, with no authentication.
 - **`sio` and `ir` are stubs.** Raw UART/IR needs a kernel driver.
@@ -88,7 +91,8 @@ These cannot be proven in PPSSPP:
 - The GO! CAM accessory and real camera frames.
 - WLAN profiles, access points, adhoc peers and a real connection.
 - Infrared and serial hardware.
-- PGF from the real `flash0:` font.
+- PGF fidelity against a physical unit's own `flash0:` font files. (PPSSPP
+  already exercises the decoder with `flash0:/font/ltn0.pgf`.)
 - PMF playback and OSK cancel/confirm variants.
 - `power.lock`/`unlock` on firmware where PPSSPP lacks HLE.
 

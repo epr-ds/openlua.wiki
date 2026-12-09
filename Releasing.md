@@ -96,8 +96,9 @@ unzip -p openlua-tester-v0.1.3.zip VERSION
 ```
 
 Check that the standalone EBOOT does **not** import `sceLibFont` (the `v0.1.3`
-fix), and that the ZIP contains `EBOOT.PBP`, `script.lua`, `assets/`, the probe
-folder, `README.txt` and `VERSION`.
+fix; PGF decoding is in-process and needs no Sony font library), and that the
+ZIP contains `EBOOT.PBP`, `script.lua`, `assets/`, the probe folder,
+`README.txt` and `VERSION`.
 
 ## Verification scope
 

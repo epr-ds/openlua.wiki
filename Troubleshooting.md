@@ -10,9 +10,9 @@ Start with the symptom. Each section lists the cause first, then the fix.
 a library in the EBOOT's import table.
 
 **Status:** Fixed in `v0.1.3`. The standard build no longer imports
-`sceLibFont`, which is a per-game user module on real firmware rather than a
-flash0 kernel module. Earlier builds failed on hardware for this reason while
-PPSSPP (which emulates the font library) booted fine.
+`sceLibFont`; PGF fonts are decoded by OpenLua's own software decoder. Earlier
+builds failed on hardware for this reason while PPSSPP (which emulates the font
+library) booted fine.
 
 **If you still see it:**
 
@@ -27,20 +27,24 @@ PPSSPP (which emulates the font library) booted fine.
 3. Check that `EBOOT.PBP`, `script.lua` and `assets/` are in the same folder
    (`PSP/GAME/OpenLua/`).
 
-## PGF fonts return nil
+## PGF font will not load
 
 **Symptom:** `font.load("flash0:/font/ltn0.pgf")` returns `nil`, or
-`screen.print` does nothing after `font.setdefault`.
+`screen.print` raises because no default font is available.
 
-**Cause:** The standard PSP build defines `OPENLUA_NO_PGF` and does not link
-`sceLibFont`. On real firmware that library is exported by each game's
-`libfont.prx` user module, not by a flash0 kernel module. A static import makes
-the EBOOT fail with `8002013C`, so the standard build omits it.
+**Cause:** OpenLua decodes PGF with its own revision-2 software decoder. A
+revision-3 or truncated PGF is rejected; if no sibling `.png` atlas with the
+same stem exists, `font.load` returns `nil`. `screen.print` without a handle
+also needs a default font (`oneFont.pgf`/`oneFont.png` beside the EBOOT or an
+explicit `font.setdefault`).
 
-**Fix:** Use a portable font instead:
+**Fix:** Check the path and try a portable font:
 
 ```lua
-local f = font.new("assets/font.png", 8, 16)   -- fixed-cell PNG
+local f = font.load("assets/myfont.pgf")
+if not f then
+    f = font.new("assets/font.png", 8, 16)     -- fixed-cell PNG
+end
 screen.font(f)
 screen.print(20, 20, "Hello")
 
@@ -49,8 +53,9 @@ local s = sfont.load("assets/sfont.png")
 sfont.print(s, 20, 40, "Hello")
 ```
 
-If you are building yourself and ship/load `libfont.prx`, compile without
-`-DOPENLUA_NO_PGF`. PGF remains enabled in host and opt-in PSP builds.
+For a game-wide default, place `oneFont.pgf` (and optionally `oneFont.png`)
+next to `EBOOT.PBP`, or call `font.setdefault(path)` at start-up. No Sony
+`sceLibFont`/`libfont.prx` is required in any build.
 
 ## Black screen or silent halt
 
@@ -75,8 +80,10 @@ image.load("assets/test_sheet.png")
 
 ## Audio does not play
 
-- Audio is pumped by `screen.flip()`; a loop without it is silent.
-- WAV must be PCM16; VMA/VOX is also accepted.
+- On the PSP, audio runs on its own output thread, so `screen.flip()` is the
+  frame clock but not the audio clock. On host builds, `screen.flip()` pumps
+  the software mixer.
+- WAV must be PCM16; VMA/VOX is also accepted, and MP3 is streamed.
 - Channels 1..8 are reserved explicitly; omit the channel (or pass `0`) for
   auto.
 - Check `sound.playing(handle)` and `sound.endstream(handle)`.
