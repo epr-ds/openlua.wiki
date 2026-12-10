@@ -8,9 +8,7 @@ The authoritative version is
 
 ## Before you start
 
-1. Read [Building](Building),
-   [`docs/DEVELOPMENT.md`](https://github.com/epr-ds/openlua/blob/main/docs/DEVELOPMENT.md)
-   and [Architecture](Architecture).
+1. Read [Building](Building) and [Architecture](Architecture).
 2. Check the [project board](https://github.com/users/epr-ds/projects/4) and
    existing issues. Claim work that is already tracked.
 3. For a new bug or feature, open an issue first.
@@ -51,7 +49,8 @@ Link the issue in the PR description so the board shows progress.
 - [ ] Host tests pass (`bash test/host/run.sh`).
 - [ ] Repository hygiene passes (`bash tools/check_repo_hygiene.sh`).
 - [ ] The PSP build succeeds if PSP code changed.
-- [ ] New/changed public API is documented in `docs/API.md`.
+- [ ] New/changed public API is documented on the
+      [API Reference](API-Reference).
 - [ ] Demos still run or are updated.
 - [ ] No new tracked binaries or secrets.
 - [ ] The related issue is linked (`Closes #NN`).
@@ -87,14 +86,12 @@ description. Hardware results should include `test_report.txt`; see
 
 ## Adding a Lua module
 
-The steps are described in
-[`docs/DEVELOPMENT.md`](https://github.com/epr-ds/openlua/blob/main/docs/DEVELOPMENT.md#adding-a-lua-module).
-In short:
+The core steps are:
 
 1. Add the C implementation under the matching `engine/` directory.
 2. Register it with `ol_setfuncs` and a global table in `register_api`.
 3. Add host tests where the code is portable.
-4. Document the API in `docs/API.md` and add a demo.
+4. Document the API on the [API Reference](API-Reference) and add a demo.
 5. Pass `bash test/host/run.sh` and the PSP build.
 
 ## License

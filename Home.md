@@ -86,10 +86,9 @@ Verification levels used in this wiki:
   `power.suspend/off/lock`, flash writes and the FTP server only run on an
   explicit user action in the tester; they are never called automatically.
 - **OneLua compatibility, clean-room.** No OneLua source was used. The
-  implemented surface and known deviations are in
-  [`docs/API.md`](https://github.com/epr-ds/openlua/blob/main/docs/API.md);
-  the upstream API index is
-  [OneLua's documentation](http://onelua.x10.mx/psp/docs/en/index.html).
+  implemented surface and known deviations are on the
+  [API Reference](API-Reference) and the individual module pages; the upstream
+  API index is [OneLua's documentation](http://onelua.x10.mx/psp/docs/en/index.html).
 
 ## Repository links
 
@@ -97,6 +96,5 @@ Verification levels used in this wiki:
 - **Releases:** <https://github.com/epr-ds/openlua/releases>
 - **Issues:** <https://github.com/epr-ds/openlua/issues>
 - **Project board:** <https://github.com/users/epr-ds/projects/4>
-- **In-repo docs:** [`docs/`](https://github.com/epr-ds/openlua/tree/main/docs)
 
 OpenLua is released under the MIT license.

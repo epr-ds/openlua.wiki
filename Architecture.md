@@ -6,8 +6,9 @@ one `script.lua` to completion. Native PSP threads exist only for audio output,
 the optional FTP server and the exit-callback watcher; Lua itself runs on one
 thread.
 
-The authoritative version is
-[`docs/ARCHITECTURE.md`](https://github.com/epr-ds/openlua/blob/main/docs/ARCHITECTURE.md).
+This page covers the engine layout. Each subsystem's public behaviour is
+documented on its [module page](Modules), and the code remains the final
+authority.
 
 ## High-level layout
 

@@ -53,7 +53,6 @@ All paths in the demos are relative to the working directory, not the demo file.
 PSP-1000, PSP-2000/3000, PSP-E1000 and PSP Go. It is documented separately:
 
 - [Hardware Test Menu](Hardware-Test-Menu)
-- [`docs/TESTER.md`](https://github.com/epr-ds/openlua/blob/main/docs/TESTER.md)
 
 Quick deploy:
 

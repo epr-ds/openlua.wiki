@@ -99,15 +99,14 @@ These cannot be proven in PPSSPP:
 ## OneLua compatibility
 
 OpenLua targets the OneLua API as a **clean-room** implementation: no OneLua
-source was used. The implemented surface is documented in
-[`docs/API.md`](https://github.com/epr-ds/openlua/blob/main/docs/API.md), and
-the upstream API index is
-[OneLua's documentation](http://onelua.x10.mx/psp/docs/en/index.html). Where
-full parity would need kernel access or an unsafe operation, the call keeps
-its signature and returns a documented safe value instead of failing.
+source was used. The implemented surface is documented on the
+[API Reference](API-Reference) and the module pages, and the upstream API index
+is [OneLua's documentation](http://onelua.x10.mx/psp/docs/en/index.html).
+Where full parity would need kernel access or an unsafe operation, the call
+keeps its signature and returns a documented safe value instead of failing.
 
-Known deviations are listed in
-[`docs/API.md` → Known API deviations](https://github.com/epr-ds/openlua/blob/main/docs/API.md#known-api-deviations).
+Known deviations are listed on the individual module pages under
+[Modules](Modules) and in the limitations above.
 
 ## Roadmap
 

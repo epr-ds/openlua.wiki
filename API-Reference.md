@@ -3,9 +3,8 @@
 [← Home](Home) · [Modules](Modules)
 
 This page explains how the OpenLua API is shaped and links every module to its
-reference page. The complete, authoritative signature list is
-[`docs/API.md`](https://github.com/epr-ds/openlua/blob/main/docs/API.md); if the
-two disagree, the repo document and the code win.
+reference page. The linked module pages are the authoritative signature list;
+if they disagree with the code, the code wins.
 
 ## The API in one paragraph
 
@@ -187,5 +186,4 @@ behaviour.
 
 - [Modules](Modules) — grouped index with status and purpose.
 - [Compatibility & Status](Compatibility-and-Status) — verification levels.
-- [`docs/API.md`](https://github.com/epr-ds/openlua/blob/main/docs/API.md) — authoritative signatures and edge cases.
 - [Quick Start](Quick-Start) — a running script.

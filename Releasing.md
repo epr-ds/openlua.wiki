@@ -3,8 +3,7 @@
 Releases are built and published by GitHub Actions. The tag is the source of
 truth for the version; there is no checked-in version file to edit.
 
-The authoritative version is
-[`docs/RELEASING.md`](https://github.com/epr-ds/openlua/blob/main/docs/RELEASING.md).
+This page is the release reference for the repository.
 
 ## What runs
 
@@ -106,8 +105,8 @@ A release means the host suite and PSP build passed. It does **not** mean every
 model or hardware path was exercised. A PSP-1001 (FAT) has completed the
 non-interactive START batch with 225 checks and 0 failures;
 PSP-2000/3000/E1000/Go, interactive demo retests, real networking, camera, UMD
-and PMF remain open. See
-[`docs/TESTER.md`](https://github.com/epr-ds/openlua/blob/main/docs/TESTER.md).
+and PMF remain open. See the
+[Hardware Test Menu](Hardware-Test-Menu).
 
 When reporting hardware results, attach `test_report.txt` from the real unit.
 

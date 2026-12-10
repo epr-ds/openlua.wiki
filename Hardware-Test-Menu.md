@@ -4,8 +4,7 @@
 module. It runs from `EBOOT.PBP` on a real PSP and also in PPSSPP; anything the
 environment cannot provide is recorded as `INFO` or `SKIP` instead of failing.
 
-The authoritative document is
-[`docs/TESTER.md`](https://github.com/epr-ds/openlua/blob/main/docs/TESTER.md).
+This page is the reference for deployment, controls, results and known issues.
 
 ## Supported models
 
