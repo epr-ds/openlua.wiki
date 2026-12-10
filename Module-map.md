@@ -118,7 +118,7 @@ An index beyond the tileset is skipped at draw time rather than raising. Tile
 ## Notes and limits
 
 - Map handles are plain integers with **no automatic finalizer**. Call
-  `map.free` when the map is no longer needed (#26).
+  `map.free` when the map is no longer needed.
 - The tileset is anchored by the map, but `map.free` releases that reference.
   Do not call `image.free` (there is no such function) or otherwise rely on the
   Lua variable after freeing the map.

@@ -162,7 +162,7 @@ TOTAL 225 checks: 185 pass, 0 fail, 21 info, 19 skip
 `INFO` items are values PPSSPP cannot emulate (for example `ef0:` absent, UMD
 metadata, kernel-only hardware IDs, battery capacity/voltage). `SKIP` items are
 interactive-only tests, the deliberately unrun destructive calls, and
-`FONT.LOAD PGF` when the build cannot reach a PGF fixture.
+`FONT.LOAD PGF` when no PGF fixture is available.
 
 Zero `FAIL` confirms that every module's non-interactive surface works **in the
 emulator**; it does **not** prove real-hardware behaviour.
@@ -171,7 +171,7 @@ emulator**; it does **not** prove real-hardware behaviour.
 
 | Date | Model | Firmware / CFW | Result |
 |---|---|---|---|
-| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | `v0.1.3` boots and runs. Its live-demo pages trapped Circle/O; fixed in `v0.1.4` (PPSSPP-verified, hardware retest pending). Full batch report pending. |
+| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | Non-interactive START batch: 225 checks, 185 pass, 0 fail, 21 info, 19 skip. The `v0.1.3` live-demo Circle/O bug is fixed in `v0.1.4`; interactive retest pending. |
 
 When reporting hardware results, include the model, firmware/CFW, whether
 `ms0:` or `ef0:` was used, and the full `test_report.txt`.
@@ -199,7 +199,8 @@ exhaust the font slots. See the `Unreleased` `CHANGELOG.md` entry.
 **Verification:** A host navigation simulation covers all 17 pages opened with
 both X and O, including all five live demos. PPSSPP v1.20.4 was driven with raw
 button masks: each demo started, the first O returned to the page, and the
-second O returned to the menu. Real-hardware retest with `v0.1.4` is pending.
+second O returned to the menu. The non-interactive START batch passes on the
+PSP-1001; the interactive `v0.1.4` retest is still pending.
 
 If you are still on `v0.1.3`, use **START** from the main menu to run the batch
 without entering each page, and leave the app with the PSP **HOME** button if a

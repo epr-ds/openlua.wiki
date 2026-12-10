@@ -11,7 +11,7 @@ profile, and read link state and signal strength. `wlan` handles the PSP's
 | **Status** | Implemented on PSP; host reports not connected |
 | **Global** | `wlan` |
 | **Source** | `engine/sys/wlan.c`, `engine/net/net.c` |
-| **Verification** | PPSSPP registration/not-connected; no real WiFi or PSP hardware |
+| **Verification** | PPSSPP registration/not-connected; no real WiFi network |
 | **Related** | [`socket`](Module-socket), [`http`](Module-http), [`adhoc`](Module-adhoc) |
 
 ## Quick start

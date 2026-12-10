@@ -11,7 +11,7 @@ data APIs keep their OneLua signatures but are inactive in this build.
 | **Status** | Partial (group/peer list; data APIs inactive) |
 | **Global** | `adhoc` |
 | **Source** | `engine/sys/adhoc.c`, `engine/net/net.c` |
-| **Verification** | PPSSPP registration/unavailable; no real adhoc hardware |
+| **Verification** | PPSSPP registration/unavailable; no real adhoc link |
 | **Related** | [`wlan`](Module-wlan), [`socket`](Module-socket), [`bluetooth`](Module-bluetooth) |
 
 ## Quick start

@@ -73,8 +73,8 @@ Include:
 - `openlua.log` and the `flash0:/openlua_boot.txt` trace if boot fails;
 - whether the bug reproduces on host tests.
 
-Rendering bugs should state which of #19/#20 they may relate to. Hardware
-results should include `test_report.txt`; see
+Rendering bugs should include a minimal script and a capture or exact frame
+description. Hardware results should include `test_report.txt`; see
 [Hardware Test Menu](Hardware-Test-Menu).
 
 ## Coding style
@@ -82,7 +82,8 @@ results should include `test_report.txt`; see
 - Match the surrounding C: C99, 4-space indentation, no unrelated reformatting.
 - Keep PSP-specific code behind `#if defined(__PSP__)`.
 - Pixel buffers are ABGR and must use the `realW` stride.
-- Prefer `font.new`/`sfont` in demos so they run on the standard PSP build.
+- Use `font.new` or `sfont` in demos when you do not want to depend on a PGF
+  fixture.
 
 ## Adding a Lua module
 

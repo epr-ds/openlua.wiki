@@ -17,8 +17,7 @@ img:getw()          -- method form
 | **Status** | Implemented |
 | **Global** | `image` |
 | **Source** | `engine/img/image.c`, `engine/gfx/gfx.c` |
-| **Verification** | Host-tested; PPSSPP-verified; PSP hardware pending for transforms |
-| **Tracking** | Transforms #19, #20 |
+| **Verification** | Host-tested; PPSSPP-verified; PSP-1000 batch covers the API, visual transform check pending |
 | **Related** | [`screen`](Module-screen), [`draw`](Module-draw), [`color`](Module-color), [`map`](Module-map) |
 
 ## Quick start
@@ -215,8 +214,9 @@ indices in range to avoid accidental repeats.
   pixels.
 - Transforms are per surface, not per draw call. Reset or overwrite them before
   drawing a different logical sprite from the same handle.
-- Transform composition is covered by `test/host/test_transform.c`; device
-  verification is tracked in #19 and #20.
+- Transform composition is covered by `test/host/test_transform.c` and PPSSPP;
+  the PSP-1000 batch exercises the API, but a dedicated visual transform check
+  is still pending.
 - `image.save` writes a PNG using the surface's current pixels, not the
   transformed appearance on screen.
 

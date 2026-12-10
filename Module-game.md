@@ -11,7 +11,7 @@ applications.
 | **Status** | Implemented (read-only) |
 | **Global** | `game` |
 | **Source** | `engine/sys/game.c`, `engine/data/pbp.c` |
-| **Verification** | Host-tested; PPSSPP-verified; no PSP hardware run |
+| **Verification** | Host-tested; PPSSPP-verified; PSP-1000 batch covers the API, no artwork capture |
 | **Related** | [`image`](Module-image), [`umd`](Module-umd), [`osk`](Module-osk) |
 
 ## Quick start
@@ -97,8 +97,8 @@ other relative file path, from the script's working directory.
 - There is no cache. Parsing a large PBP repeatedly costs the same each time.
 - The host suite covers the parser with `test/host/test_pbp.c` and the Lua
   surface with `test/host/test_game.lua` using `assets/sample.pbp`.
-- PPSSPP verification covers extracted images and the rendered table; no PSP
-  hardware run is recorded.
+- PPSSPP verification covers extracted images and the rendered table; the
+  PSP-1000 batch covers the API, but no artwork capture is recorded.
 
 ## Related
 

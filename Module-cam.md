@@ -153,8 +153,8 @@ Do not have both active at once.
 - PPSSPP supplies a dummy camera frame, so the active
   init/begin/render/toimage/shot path is PPSSPP-verified.
 - PPSSPP's `sceUsbCam` control getters are not implemented (reported as `n/a`);
-  the setters still run on real hardware.
-- No real GO! CAM accessory or PSP hardware was available for verification.
+  the setters return without error.
+- No real GO! CAM accessory was available for verification.
 
 ## Notes and limits
 

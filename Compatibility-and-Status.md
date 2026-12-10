@@ -13,7 +13,7 @@ verified on which target.
 | **Hardware-reported** | Reported by a user on a physical PSP. Reported, not independently reproduced by the maintainer. |
 
 A release means the host suite and the PSP build passed. It does **not** mean
-the tester was run on real hardware.
+every model or hardware path was exercised.
 
 ## PSP model support
 
@@ -33,7 +33,7 @@ layout works on a Memory Stick and on PSP Go internal storage.
 
 | Date | Model | Firmware / CFW | Result |
 |---|---|---|---|
-| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | `v0.1.3` boots and runs. Its live-demo pages trapped Circle/O; fixed in `v0.1.4` (PPSSPP-verified, hardware retest pending). |
+| 2026-11-10 | PSP-1001 (Fat) | 6.61 PRO-C (Infinity) | Non-interactive START batch: 225 checks, 185 pass, 0 fail, 21 info, 19 skip. The `v0.1.3` live-demo Circle/O bug is fixed in `v0.1.4`; interactive retest pending. |
 
 Other models are expected to work but have not been verified on physical
 hardware.
@@ -59,7 +59,7 @@ verification level by area.
 | Battery, power, OS, hardware info/audio | Implemented with fallbacks | Host + PPSSPP |
 | Camera, UMD, USB, serial/IR | Camera/UMD implemented; USB restricted; serial/IR stubs | Host + PPSSPP |
 | Networking (WLAN, TCP, HTTP, FTP, adhoc) | Documented subsets; no TLS | Host + PPSSPP |
-| Hardware test menu | Implemented | PPSSPP batch 225 checks, 0 fail |
+| Hardware test menu | Implemented | PPSSPP + PSP-1000 batch: 225 checks, 0 fail |
 
 ## Known limitations
 
@@ -78,7 +78,7 @@ verification level by area.
   enumeration API.
 - **Tester navigation:** `v0.1.3` re-ran page actions every frame, so Circle/O
   appeared to do nothing on the live-demo pages. Fixed in `v0.1.4`; verified in
-  PPSSPP, real-hardware retest pending. See
+  PPSSPP, interactive hardware retest pending. See
   [Hardware Test Menu → Known issues](Hardware-Test-Menu#known-issues).
 
 ## Needs real hardware
@@ -99,21 +99,23 @@ These cannot be proven in PPSSPP:
 ## OneLua compatibility
 
 OpenLua targets the OneLua API as a **clean-room** implementation: no OneLua
-source was used. The reference notes live in
-[`docs/onelua-reference`](https://github.com/epr-ds/openlua/tree/main/docs/onelua-reference).
-Where full parity would need kernel access or an unsafe operation, the call
-keeps its signature and returns a documented safe value instead of failing.
+source was used. The implemented surface is documented in
+[`docs/API.md`](https://github.com/epr-ds/openlua/blob/main/docs/API.md), and
+the upstream API index is
+[OneLua's documentation](http://onelua.x10.mx/psp/docs/en/index.html). Where
+full parity would need kernel access or an unsafe operation, the call keeps
+its signature and returns a documented safe value instead of failing.
 
 Known deviations are listed in
 [`docs/API.md` → Known API deviations](https://github.com/epr-ds/openlua/blob/main/docs/API.md#known-api-deviations).
 
-## Roadmap in one line
+## Roadmap
 
-The remaining work is **S6: Testing + Polish** (boot/verification, renderer
-fixes, docs) plus hardware verification for `ef0:`, networking and peripherals.
-See the
-[project board](https://github.com/users/epr-ds/projects/4) and
-[`docs/ROADMAP.md`](https://github.com/epr-ds/openlua/blob/main/docs/ROADMAP.md).
+Remaining work is tracked as GitHub issues and on the
+[project board](https://github.com/users/epr-ds/projects/4), not in a separate
+roadmap file. Open proposals include new modules such as physics, multiplayer,
+CURL/SSL, YAML, GIF and additional video containers. The hardware gaps listed
+above are the other main track.
 
 ## Related
 

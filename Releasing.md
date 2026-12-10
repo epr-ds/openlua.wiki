@@ -90,23 +90,24 @@ cd out/tester-package && zip -r ../openlua-tester-v0.1.0.zip PSP README.txt VERS
 
 ```bash
 mkdir rel && cd rel
-gh release download v0.1.3 -D .
+gh release download <version> -D .
 sha256sum -c SHA256SUMS.txt
-unzip -p openlua-tester-v0.1.3.zip VERSION
+unzip -p openlua-tester-<version>.zip VERSION
 ```
 
-Check that the standalone EBOOT does **not** import `sceLibFont` (the `v0.1.3`
-fix; PGF decoding is in-process and needs no Sony font library), and that the
-ZIP contains `EBOOT.PBP`, `script.lua`, `assets/`, the probe folder,
-`README.txt` and `VERSION`.
+Check that the standalone EBOOT does **not** import `sceLibFont` (PGF decoding
+is in-process and needs no Sony font library), and that the ZIP contains
+`EBOOT.PBP`, `script.lua`, `assets/`, the probe folder, `README.txt` and
+`VERSION`.
 
 ## Verification scope
 
-A release means the host suite and PSP build passed. It does **not** mean the
-tester was run on real hardware. Release notes and
-[`docs/TESTER.md`](https://github.com/epr-ds/openlua/blob/main/docs/TESTER.md)
-state that verification is PPSSPP-only until real
-PSP-1000/2000/3000/E1000/Go reports are collected.
+A release means the host suite and PSP build passed. It does **not** mean every
+model or hardware path was exercised. A PSP-1001 (FAT) has completed the
+non-interactive START batch with 225 checks and 0 failures;
+PSP-2000/3000/E1000/Go, interactive demo retests, real networking, camera, UMD
+and PMF remain open. See
+[`docs/TESTER.md`](https://github.com/epr-ds/openlua/blob/main/docs/TESTER.md).
 
 When reporting hardware results, attach `test_report.txt` from the real unit.
 

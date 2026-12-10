@@ -10,7 +10,7 @@ blocking: it returns after the movie finishes, is stopped, or fails.
 | **Status** | Implemented |
 | **Global** | `pmf` |
 | **Source** | `engine/video/pmf.c` |
-| **Verification** | Host-tested; PPSSPP-verified through a captured audio dump; PSP hardware pending |
+| **Verification** | Host-tested; PPSSPP-verified through a captured audio dump; PSP playback pending |
 | **Related** | [`sound`](Module-sound), [`screen`](Module-screen), [`buttons`](Module-buttons) |
 
 ## Quick start
@@ -119,8 +119,8 @@ with one `buttons.read()` per callback, not per button test.
   media session. Calling them with no active movie is a no-op.
 - Do not call `pmf` from inside another render pass or while a 3D scene is
   being submitted.
-- ATRAC3+ decoding is verified through a PPSSPP WAV dump; a physical PSP run is
-  still pending (#5).
+- ATRAC3+ decoding is verified through a PPSSPP WAV dump; a physical PSP
+  playback run is still pending.
 
 ## Related
 

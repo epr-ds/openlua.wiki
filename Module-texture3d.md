@@ -11,7 +11,7 @@ surface and can be used as a model material or drawn as a 2D sprite after
 | **Status** | Implemented (subset) |
 | **Global** | `texture3d` |
 | **Source** | `engine/3d/texture3d.c` |
-| **Verification** | Host-tested; PPSSPP-verified |
+| **Verification** | Host-tested; PPSSPP-verified; PSP-1000 batch covers the API |
 | **Related** | [`model3d`](Module-model3d), [`amg`](Module-amg), [`image`](Module-image) |
 
 ## Quick start
@@ -180,7 +180,8 @@ overrides the material texture for the selected object.
   texture to a model and render the model.
 - `texture3d.finish` invalidates every handle, including textures still held by
   models. Reassign or reload before rendering again.
-- The 3D subset was verified in PPSSPP only; no PSP hardware run is recorded.
+- The 3D subset was checked visually in PPSSPP; the PSP-1000 batch covers the
+  API, but no visual 3D capture is recorded.
 
 ## Related
 

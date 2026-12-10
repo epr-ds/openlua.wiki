@@ -73,7 +73,7 @@ engine/        C implementation (core, gfx, img, font, snd, fs, data, net,
 third_party/   Lua 5.1.5 and stb headers
 assets/        shared demo/test assets
 demos/         runnable Lua examples
-docs/          architecture, API, roadmap, development, tester, releasing
+docs/          architecture, API, development, tester and release guides
 test/          host tests and on-device test material
 tools/         asset generators, packaging and boot probe
 docker/        PSPSDK build image and build script

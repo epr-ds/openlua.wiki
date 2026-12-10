@@ -59,7 +59,7 @@ already contains a working `EBOOT.PBP`, `script.lua` and `assets/`.
 | Battery, power, OS, hardware info/audio | Implemented with documented fallbacks |
 | Camera, UMD, USB, serial/IR | Camera and UMD implemented; USB restricted; serial/IR are stubs |
 | Networking: WLAN, TCP, HTTP, FTP, adhoc | Documented subsets; no TLS |
-| Hardware test menu (`demos/tester.lua`) | Implemented; PPSSPP batch 225 checks, 0 fail |
+| Hardware test menu (`demos/tester.lua`) | Implemented; PPSSPP and a PSP-1000 both report 225 checks, 0 fail |
 
 Verification levels used in this wiki:
 
@@ -68,11 +68,11 @@ Verification levels used in this wiki:
 - **Hardware-reported** — reported by a user on a physical PSP. Reported, not
   independently reproduced by the maintainer.
 
-> **Real-hardware report (2026-11-10):** OpenLua `v0.1.3` boots on a
-> **PSP-1001 (Fat)** running **6.61 PRO-C (Infinity)**. Its live-demo pages
-> trapped Circle/back; `v0.1.4` fixes that (PPSSPP-verified, hardware retest
-> pending). The full batch report is still pending. See
-> [Hardware Test Menu](Hardware-Test-Menu#known-issues).
+> **Real-hardware report:** A **PSP-1001 (Fat)** running **6.61 PRO-C
+> (Infinity)** completed the non-interactive START batch with **225 checks,
+> 185 pass, 0 fail, 21 info, 19 skip**. The earlier `v0.1.3` live-demo
+> Circle/back bug is fixed in `v0.1.4`, but the interactive demo retest is
+> still pending. See [Hardware Test Menu](Hardware-Test-Menu#known-issues).
 
 ## Important notes
 
@@ -86,8 +86,10 @@ Verification levels used in this wiki:
   `power.suspend/off/lock`, flash writes and the FTP server only run on an
   explicit user action in the tester; they are never called automatically.
 - **OneLua compatibility, clean-room.** No OneLua source was used. The
-  reference notes live in
-  [`docs/onelua-reference`](https://github.com/epr-ds/openlua/tree/main/docs/onelua-reference).
+  implemented surface and known deviations are in
+  [`docs/API.md`](https://github.com/epr-ds/openlua/blob/main/docs/API.md);
+  the upstream API index is
+  [OneLua's documentation](http://onelua.x10.mx/psp/docs/en/index.html).
 
 ## Repository links
 

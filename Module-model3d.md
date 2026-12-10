@@ -11,8 +11,7 @@ with depth testing.
 | **Status** | Implemented (subset) |
 | **Global** | `model3d` |
 | **Source** | `engine/3d/model3d.c`, `engine/3d/obj.c` |
-| **Verification** | Host-tested; PPSSPP-verified; no PSP hardware run |
-| **Tracking** | #39 |
+| **Verification** | Host-tested; PPSSPP-verified; PSP-1000 batch covers the API, no visual 3D capture |
 | **Related** | [`amg`](Module-amg), [`cam3d`](Module-cam3d), [`texture3d`](Module-texture3d) |
 
 ## Quick start
@@ -169,7 +168,7 @@ Missing components default to `0` for position/rotation and `1` for scaling.
 | OBJ normals, multiple UV sets, smoothing groups | Normals/smoothing unused |
 | VRAM placement | Accepted; textures stay in RAM |
 | Texture coordinate scrolling | `texture3d.trans` stored but not applied |
-| Real PSP hardware | Only PPSSPP verification |
+| Real PSP hardware | PSP-1000 batch covers the API; no visual 3D capture |
 
 ## Notes and limits
 

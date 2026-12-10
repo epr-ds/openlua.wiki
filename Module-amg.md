@@ -11,8 +11,7 @@ decides when a frame is 3D and when the HUD can use 2D calls again.
 | **Status** | Implemented (subset) |
 | **Global** | `amg` |
 | **Source** | `engine/3d/amg.c`, `engine/gfx/gfx3d.c` |
-| **Verification** | Host-tested; PPSSPP-verified; no PSP hardware run |
-| **Tracking** | #39 |
+| **Verification** | Host-tested; PPSSPP-verified; PSP-1000 batch covers the API, no visual 3D capture |
 | **Related** | [`cam3d`](Module-cam3d), [`model3d`](Module-model3d), [`texture3d`](Module-texture3d), [`screen`](Module-screen) |
 
 ## Quick start
@@ -185,8 +184,9 @@ call `screen.flip` in the same frame as `amg.update`.
   `amg.mode2d(0)` before resuming 3D geometry in the same frame.
 - `amg.finish()` is the clean exit; splash and OSK restore 2D state themselves,
   but calling `finish` first makes the intent explicit.
-- The subset was verified with a textured rotating cube and a 2D sfont
-  regression in PPSSPP only.
+- The subset was checked with a textured rotating cube and a 2D sfont
+  regression in PPSSPP; the PSP-1000 batch covers the API, but no visual 3D
+  capture is recorded.
 
 ## Related
 
